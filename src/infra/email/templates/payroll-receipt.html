@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="date=no">
+    <meta name="format-detection" content="address=no">
+    <meta name="format-detection" content="email=no">
+    <title>Fund Transfer Confirmation</title>
+    <!--[if mso]>
+    <noscript>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:AllowPNG/>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+    </noscript>
+    <![endif]-->
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #ffb703 !important;
+            color: #333333;
+            line-height: 1.6;
+            padding: 20px 10px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Outlook specific */
+        table {
+            border-collapse: collapse !important;
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        
+        img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+        
+        /* Main container */
+        .email-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff !important;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(2, 48, 71, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Header styles */
+        .header {
+            background: #023047 !important;
+            background: -webkit-linear-gradient(135deg, #023047 0%, #042a42 100%) !important;
+            background: linear-gradient(135deg, #023047 0%, #042a42 100%) !important;
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: radial-gradient(circle at 20% 20%, rgba(255, 183, 3, 0.1) 0%, transparent 50%),
+                             radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+                             radial-gradient(circle at 40% 80%, rgba(255, 183, 3, 0.08) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg); 
+                opacity: 1;
+            }
+            50% { 
+                transform: translate(-15px, -15px) rotate(3deg); 
+                opacity: 0.8;
+            }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header h1 {
+            color: #ffffff !important;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+        
+        .test-badge {
+            display: inline-block;
+            background: rgba(255, 183, 3, 0.2);
+            color: #ffffff !important;
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border: 2px solid rgba(255, 183, 3, 0.4);
+            text-transform: uppercase;
+        }
+        
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 183, 3, 0.15);
+            border-radius: 50%;
+            margin: 25px auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #ffffff !important;
+            border: 3px solid rgba(255, 183, 3, 0.3);
+            box-shadow: 0 8px 25px rgba(255, 183, 3, 0.2);
+        }
+        
+        /* Amount highlight section */
+        .amount-highlight {
+            background: #fff8e1 !important;
+            background: -webkit-linear-gradient(135deg, #fff8e1, #ffecb3) !important;
+            background: linear-gradient(135deg, #fff8e1, #ffecb3) !important;
+            padding: 35px 25px;
+            margin: 0;
+            text-align: center;
+            border-left: 6px solid #ffb703;
+            border-right: 6px solid #ffb703;
+            box-shadow: inset 0 0 0 1px rgba(255, 183, 3, 0.1);
+            position: relative;
+        }
+        
+        .amount-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(255, 183, 3, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .amount {
+            font-size: 42px;
+            font-weight: 800;
+            color: #ffb703 !important;
+            margin-bottom: 12px;
+            text-shadow: 0 3px 10px rgba(255, 183, 3, 0.3);
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .reference-number {
+            font-size: 14px;
+            color: #6c757d !important;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Content sections */
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .greeting {
+            font-size: 22px;
+            font-weight: 700;
+            color: #023047 !important;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+        
+        .message {
+            color: #495057 !important;
+            margin-bottom: 35px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #023047 !important;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background: #ffb703 !important;
+            background: -webkit-linear-gradient(135deg, #ffb703, #fb8500) !important;
+            background: linear-gradient(135deg, #ffb703, #fb8500) !important;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white !important;
+            font-size: 12px;
+            box-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
+        }
+        
+        .info-card {
+            background: #ffffff !important;
+            border-radius: 16px;
+            padding: 25px;
+            border: 2px solid #fff4d9;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(255, 183, 3, 0.08);
+        }
+        
+        .info-card:hover {
+            box-shadow: 0 12px 35px rgba(255, 183, 3, 0.2);
+            transform: translateY(-3px);
+            border-color: #ffb703;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid #fff4d9;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #023047 !important;
+            font-size: 15px;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .info-value {
+            color: #6c757d !important;
+            font-size: 15px;
+            text-align: right;
+            flex: 2;
+            word-break: break-word;
+            font-weight: 500;
+        }
+        
+        .status-badge {
+            background: #ffb703 !important;
+            background: -webkit-linear-gradient(135deg, #ffb703, #fb8500) !important;
+            background: linear-gradient(135deg, #ffb703, #fb8500) !important;
+            color: white !important;
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            box-shadow: 0 4px 15px rgba(255, 183, 3, 0.4);
+            display: inline-block;
+        }
+        
+        .footer {
+            background: #fff8e1 !important;
+            background: -webkit-linear-gradient(135deg, #fff8e1, #fff3c4) !important;
+            background: linear-gradient(135deg, #fff8e1, #fff3c4) !important;
+            padding: 35px 30px;
+            text-align: center;
+            border-top: 2px solid #ffecb3;
+        }
+        
+        .footer-content {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            font-size: 15px;
+            color: #6c757d !important;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        
+        .contact-info a {
+            color: #ffb703 !important;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+            color: #fb8500 !important;
+        }
+        
+        .footer-note {
+            font-size: 14px;
+            color: #adb5bd !important;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .divider {
+            height: 2px;
+            background: -webkit-linear-gradient(to right, transparent, #ffecb3, transparent);
+            background: linear-gradient(to right, transparent, #ffecb3, transparent);
+            margin: 30px 0;
+            border-radius: 1px;
+        }
+        
+        /* Responsive Design */
+        @media only screen and (max-width: 640px) {
+            body {
+                padding: 15px 5px !important;
+            }
+            
+            .email-wrapper {
+                border-radius: 16px;
+                margin: 0 5px;
+            }
+            
+            .header {
+                padding: 30px 20px 25px !important;
+            }
+            
+            .header h1 {
+                font-size: 24px !important;
+            }
+            
+            .success-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+                margin: 20px auto 5px;
+            }
+            
+            .amount-highlight {
+                padding: 25px 20px !important;
+                border-left-width: 4px;
+                border-right-width: 4px;
+            }
+            
+            .amount {
+                font-size: 32px !important;
+                margin-bottom: 10px;
+            }
+            
+            .content {
+                padding: 30px 20px !important;
+            }
+            
+            .greeting {
+                font-size: 20px !important;
+                margin-bottom: 15px;
+            }
+            
+            .message {
+                font-size: 15px !important;
+                margin-bottom: 25px;
+            }
+            
+            .section {
+                margin-bottom: 25px;
+            }
+            
+            .section-title {
+                font-size: 16px !important;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+            
+            .section-icon {
+                width: 22px;
+                height: 22px;
+            }
+            
+            .info-card {
+                padding: 20px !important;
+                border-radius: 12px;
+            }
+            
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 5px;
+                padding: 10px 0;
+            }
+            
+            .info-label {
+                min-width: auto;
+                font-size: 14px !important;
+            }
+            
+            .info-value {
+                text-align: left !important;
+                font-size: 14px !important;
+                width: 100%;
+            }
+            
+            .status-badge {
+                margin-top: 5px;
+                font-size: 11px !important;
+                padding: 5px 14px;
+            }
+            
+            .footer {
+                padding: 25px 20px !important;
+            }
+            
+            .contact-info {
+                font-size: 14px !important;
+            }
+            
+            .footer-note {
+                font-size: 13px !important;
+            }
+        }
+        
+        /* iPhone specific */
+        @media only screen and (max-width: 480px) {
+            .email-wrapper {
+                margin: 0 3px;
+            }
+            
+            .header h1 {
+                font-size: 22px !important;
+            }
+            
+            .amount {
+                font-size: 28px !important;
+            }
+            
+            .greeting {
+                font-size: 18px !important;
+            }
+        }
+        
+        /* Tablet styles */
+        @media only screen and (min-width: 641px) and (max-width: 1024px) {
+            .email-wrapper {
+                max-width: 650px;
+            }
+            
+            .content {
+                padding: 35px;
+            }
+            
+            .info-row {
+                padding: 10px 0;
+            }
+        }
+        
+        /* Large desktop */
+        @media only screen and (min-width: 1025px) {
+            .email-wrapper {
+                max-width: 700px;
+            }
+        }
+        
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .email-wrapper {
+                background: #ffffff !important;
+            }
+            
+            .info-card {
+                background: #ffffff !important;
+            }
+            
+            .amount-highlight {
+                background: #fff8e1 !important;
+            }
+        }
+        
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            .header {
+                background: #000000 !important;
+            }
+            
+            .amount {
+                color: #000000 !important;
+            }
+            
+            .section-icon {
+                background: #000000 !important;
+            }
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .header::before {
+                animation: none;
+            }
+            
+            .info-card {
+                transition: none;
+            }
+            
+            .contact-info a {
+                transition: none;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0;
+            }
+            
+            .email-wrapper {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            
+            .header::before {
+                display: none;
+            }
+        }
+    </style>
+    <!--[if mso]>
+    <style type="text/css">
+        .header {
+            background-color: #023047 !important;
+        }
+        .amount-highlight {
+            background-color: #fff8e1 !important;
+        }
+        .amount {
+            color: #ffb703 !important;
+        }
+        .footer {
+            background-color: #fff8e1 !important;
+        }
+    </style>
+    <![endif]-->
+</head>
+<body>
+    <!--[if mso]>
+    <center>
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600">
+    <tr>
+    <td>
+    <![endif]-->
+    
+    <div class="email-wrapper">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-content">
+                <div class="test-badge">Test Environment</div>
+                <h1>Fund Transfer Confirmation</h1>
+                <div class="success-icon">✓</div>
+            </div>
+        </div>
+
+        <!-- Amount Highlight -->
+        <div class="amount-highlight">
+            <div class="amount">{{formattedAmount}}</div>
+            <div class="reference-number">Reference: <strong>{{referenceNumber}}</strong></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <div class="greeting">Hi {{employeeName}}! 👋</div>
+            <div class="message">
+                Great news! <strong>{{companyName}}</strong> has successfully sent you a fund transfer. 
+                The transaction has been processed and completed. Please keep this confirmation email for your records.
+            </div>
+
+            <!-- Transaction Details -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">📊</div>
+                    Transaction Overview
+                </div>
+                <div class="info-card">
+                    <div class="info-row">
+                        <div class="info-label">Status</div>
+                        <div class="info-value">
+                            <span class="status-badge">Paid Out</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Transaction Date</div>
+                        <div class="info-value">{{formattedDate}} (GMT +07:00)</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Payment Method</div>
+                        <div class="info-value">{{paymentMethod}}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Description</div>
+                        <div class="info-value">{{description}}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Disbursement ID</div>
+                        <div class="info-value">{{disbursementId}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Sender Details -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">📤</div>
+                    Sent From
+                </div>
+                <div class="info-card">
+                    <div class="info-row">
+                        <div class="info-label">Company Name</div>
+                        <div class="info-value">{{companyName}}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Bank</div>
+                        <div class="info-value">Simulation Bank</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Bank Reference No.</div>
+                        <div class="info-value">{{bankRefNo}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipient Details -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">📥</div>
+                    Received By
+                </div>
+                <div class="info-card">
+                    <div class="info-row">
+                        <div class="info-label">Account Holder</div>
+                        <div class="info-value">{{employeeName}}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Bank Name</div>
+                        <div class="info-value">{{bankName}}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Account Number</div>
+                        <div class="info-value">{{bankAccount}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-content">
+                <div class="contact-info">
+                    Need assistance? Contact us at 
+                    <a href="mailto:goentrepreneur26@gmail.com">goentrepreneur26@gmail.com</a>
+                </div>
+                <div class="footer-note">
+                    Sent with ❤️ by <strong>{{companyName}}</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!--[if mso]>
+    </td>
+    </tr>
+    </table>
+    </center>
+    <![endif]-->
+</body>
+</html>
